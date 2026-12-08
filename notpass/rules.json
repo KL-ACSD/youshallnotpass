@@ -56,14 +56,14 @@
     }
   },
   {
-    "id": 1008,
-    "priority": 1,
-    "action": { "type": "block" },
-    "condition": {
-      "urlFilter": "*ultraviolet*",
-      "resourceTypes": ["main_frame", "sub_frame", "script"]
-    }
-  },
+  "id": 1008,
+  "priority": 1,
+  "action": { "type": "block" },
+  "condition": {
+    "urlFilter": "||ultraviolet/",
+    "resourceTypes": ["main_frame", "sub_frame", "script"]
+  }
+},
   {
     "id": 1009,
     "priority": 1,
