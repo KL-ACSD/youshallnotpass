@@ -1,4 +1,4 @@
-# You Shall Not Pass ACSD Edition - Enterprise Hardened v3.0.3
+# You Shall Not Pass ACSD Edition - Enterprise Hardened v3.0.4
 
 **A Chrome Extension for K-12 Filter Evasion Prevention**
 
