@@ -237,26 +237,28 @@ async function handleBulkTabCreation(tabCount) {
 // ============================================================================
 
 async function detectServiceWorkerProxy(details) {
-  // Check for known proxy Service Worker patterns
+  const url = new URL(details.url);
+
   const suspiciousPatterns = [
-    /ultraviolet/i,
+    /(^|\.)ultraviolet(\.|$)/i,
     /rammerhead/i,
     /uv\.bundle/i,
     /bare-client/i,
     /service.*worker.*proxy/i
   ];
-  
-  const url = details.url || '';
-  const isSuspicious = suspiciousPatterns.some(pattern => pattern.test(url));
-  
+
+  const searchableUrl = `${url.hostname}${url.pathname}`;
+  const isSuspicious = suspiciousPatterns.some(
+    pattern => pattern.test(searchableUrl)
+  );
+
   if (isSuspicious) {
     await ForensicLogger.log('SERVICE_WORKER_PROXY', {
       url: details.url,
       tabId: details.tabId,
       suspectedProxy: 'Service Worker-based proxy detected'
     });
-    
-    // Attempt to close the tab
+
     if (details.tabId) {
       try {
         await chrome.tabs.remove(details.tabId);
