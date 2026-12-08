@@ -5,7 +5,6 @@
   "description": "Tab controls. ",
   "permissions": [
     "tabs",
-    "scripting",
     "storage",
     "webNavigation",
     "declarativeNetRequest",
