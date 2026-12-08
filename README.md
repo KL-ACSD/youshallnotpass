@@ -1,4 +1,4 @@
-# You Shall Not Pass ACSD Edition - Enterprise Hardened v3.0.4
+# You Shall Not Pass ACSD Edition - Enterprise Hardened v3.0.5
 
 **A Chrome Extension for K-12 Filter Evasion Prevention**
 
@@ -205,7 +205,7 @@ Default configuration in `background.js`:
 
 ```javascript
 const CONFIG = {
-  MAX_TABS: 30,
+  MAX_TABS: 20,
   TAB_CREATION_WINDOW: 2000,        // 2 seconds
   MAX_TABS_IN_WINDOW: 5,            // Maximum tabs per window
   HEARTBEAT_INTERVAL: 5000,         // 5 seconds
@@ -446,7 +446,10 @@ Recommended testing scenarios:
 
 ## Version History
 
-### v3.0.3 (Current) - December 10, 2025
+### v3.0.5 - December 8, 2026
+- Fixed false positive enforcement on common google search terms.
+
+### v3.0.3 - December 10, 2025
 - **Revised Rule 1001** - Made educational bypass rule more specific
 - Changed regex from `.*(math|homework|study|class|school).*(game|play|unblock|proxy).*` to `.*(math|homework|study|class|school).*(unblo|proxy|bypass|hack).*`
 - Removed "game" and "play" from pattern (too generic, caught legitimate sites)
